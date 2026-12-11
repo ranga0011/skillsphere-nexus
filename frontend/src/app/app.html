@@ -2,7 +2,18 @@
 <div class="app-shell">
   <aside class="sidebar">
     <div class="sidebar-brand">
-      <h2>SkillSphere <span>Nexus</span></h2>
+      <div class="brand-header">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <h2>SkillSphere <span>Nexus</span></h2>
+        </div>
+      </div>
       <span class="role-pill" [class.admin-pill]="isHrAdmin" [class.employee-pill]="isEmployee">
         {{ isHrAdmin ? 'HR ADMIN' : (isEmployee ? 'EMPLOYEE' : 'STUDENT') }}
       </span>
@@ -87,11 +98,23 @@
     </button>
 
     <div class="sidebar-footer">
-      <div class="user-meta">
-        <span class="user-name">{{ authService.currentUser?.username }}</span>
-        <span class="user-role">{{ isHrAdmin ? 'HR Administrator' : (isEmployee ? 'Enterprise Employee' : 'Student Learner') }}</span>
+      <div class="user-card">
+        <div class="user-avatar" aria-hidden="true">
+          {{ (authService.currentUser?.username?.charAt(0) || 'U') | uppercase }}
+        </div>
+        <div class="user-meta">
+          <span class="user-name" [title]="authService.currentUser?.username">{{ authService.currentUser?.username }}</span>
+          <span class="user-role">{{ isHrAdmin ? 'HR Administrator' : (isEmployee ? 'Enterprise Employee' : 'Student Learner') }}</span>
+        </div>
       </div>
-      <button class="logout-btn" type="button" (click)="logout()">Sign out</button>
+      <button class="logout-btn" type="button" (click)="logout()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        <span>Sign out</span>
+      </button>
     </div>
   </aside>
 

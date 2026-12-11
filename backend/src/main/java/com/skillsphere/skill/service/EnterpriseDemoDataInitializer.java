@@ -12,6 +12,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.skillsphere.skill.entity.ApprovalRequest;
+import com.skillsphere.skill.entity.AssessmentDefinition;
+import com.skillsphere.skill.entity.AssessmentDifficulty;
+import com.skillsphere.skill.entity.AssessmentQuestion;
 import com.skillsphere.skill.entity.CareerPlan;
 import com.skillsphere.skill.entity.Certification;
 import com.skillsphere.skill.entity.CertificationStatus;
@@ -31,6 +34,7 @@ import com.skillsphere.skill.entity.Training;
 import com.skillsphere.skill.entity.VerificationStatus;
 import com.skillsphere.skill.model.AuditLog;
 import com.skillsphere.skill.repository.ApprovalRequestRepository;
+import com.skillsphere.skill.repository.AssessmentDefinitionRepository;
 import com.skillsphere.skill.repository.AuditLogRepository;
 import com.skillsphere.skill.repository.CareerPlanRepository;
 import com.skillsphere.skill.repository.CertificationRepository;
@@ -75,6 +79,7 @@ public class EnterpriseDemoDataInitializer implements ApplicationRunner {
     private final AuditLogRepository auditLogRepository;
     private final PromotionCriteriaRepository promotionCriteriaRepository;
     private final ApprovalRequestRepository approvalRequestRepository;
+    private final AssessmentDefinitionRepository assessmentDefinitionRepository;
 
     public EnterpriseDemoDataInitializer(CourseRepository courseRepository,
                                          LearningPathRepository learningPathRepository,
@@ -95,7 +100,8 @@ public class EnterpriseDemoDataInitializer implements ApplicationRunner {
                                          ReportRepository reportRepository,
                                          AuditLogRepository auditLogRepository,
                                          PromotionCriteriaRepository promotionCriteriaRepository,
-                                         ApprovalRequestRepository approvalRequestRepository) {
+                                         ApprovalRequestRepository approvalRequestRepository,
+                                         AssessmentDefinitionRepository assessmentDefinitionRepository) {
         this.courseRepository = courseRepository;
         this.learningPathRepository = learningPathRepository;
         this.internalJobRepository = internalJobRepository;
@@ -116,6 +122,7 @@ public class EnterpriseDemoDataInitializer implements ApplicationRunner {
         this.auditLogRepository = auditLogRepository;
         this.promotionCriteriaRepository = promotionCriteriaRepository;
         this.approvalRequestRepository = approvalRequestRepository;
+        this.assessmentDefinitionRepository = assessmentDefinitionRepository;
     }
 
     @Override
@@ -511,6 +518,59 @@ public class EnterpriseDemoDataInitializer implements ApplicationRunner {
                 req2.setNotes("Angular 20 Signals, reactive forms, and state management");
                 requirementRepository.save(req2);
             }
+        }
+
+        // Seed Default Assessment for Learning and Automated Scorecard Email Verification
+        if (assessmentDefinitionRepository.count() == 0 && javaS != null) {
+            Course c1 = courseRepository.findAll().stream().findFirst().orElse(null);
+            AssessmentDefinition def = new AssessmentDefinition();
+            def.setTitle("Java 25 & Spring Boot Enterprise Assessment");
+            def.setInstructions("Test your enterprise architecture knowledge. Passing score: 70%. Your scorecard and certificate details will be automatically calculated and emailed to your registered address upon submission.");
+            def.setSkill(javaS);
+            def.setPassPercentage(70);
+            def.setMaxAttempts(3);
+            def.setActive(true);
+            if (c1 != null) {
+                def.setCourseId(c1.getId());
+                def.setCourseTitle(c1.getTitle());
+            }
+
+            AssessmentQuestion q1 = new AssessmentQuestion();
+            q1.setAssessment(def);
+            q1.setPrompt("Which Spring Boot starter provides the JavaMailSender interface for sending automated scorecard emails?");
+            q1.setOptions(List.of("spring-boot-starter-mail", "spring-boot-starter-web", "spring-boot-starter-data-jpa", "spring-boot-starter-security"));
+            q1.setCorrectOptionIndex(0);
+            q1.setDifficulty(AssessmentDifficulty.BEGINNER);
+            q1.setPoints(10);
+            q1.setExplanation("spring-boot-starter-mail brings in Jakarta Mail and configures JavaMailSender.");
+            def.getQuestions().add(q1);
+
+            AssessmentQuestion q2 = new AssessmentQuestion();
+            q2.setAssessment(def);
+            q2.setPrompt("What is the primary architectural advantage of using Spring Mail's JavaMailSender over low-level JavaMail API?");
+            q2.setOptions(List.of(
+                "Declarative SMTP configuration in application.properties, MimeMessageHelper, UTF-8 HTML templates, and non-blocking asynchronous event support",
+                "It only connects to local sendmail sockets",
+                "It requires manual thread locking for every message dispatch",
+                "It does not support modern STARTTLS encryption"
+            ));
+            q2.setCorrectOptionIndex(0);
+            q2.setDifficulty(AssessmentDifficulty.INTERMEDIATE);
+            q2.setPoints(10);
+            q2.setExplanation("Spring Boot Mail abstracts boilerplate SMTP sessions into Spring IoC-managed beans and handles connection timeouts.");
+            def.getQuestions().add(q2);
+
+            AssessmentQuestion q3 = new AssessmentQuestion();
+            q3.setAssessment(def);
+            q3.setPrompt("In Spring Boot, which annotation is typically used on email dispatch services to prevent blocking the HTTP response during SMTP transmission?");
+            q3.setOptions(List.of("@Async", "@Transactional", "@Order", "@Cacheable"));
+            q3.setCorrectOptionIndex(0);
+            q3.setDifficulty(AssessmentDifficulty.INTERMEDIATE);
+            q3.setPoints(10);
+            q3.setExplanation("@Async executes email dispatch asynchronously in a separate worker thread pool.");
+            def.getQuestions().add(q3);
+
+            assessmentDefinitionRepository.save(def);
         }
     }
 }

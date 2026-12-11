@@ -15,6 +15,7 @@ import { Router } from '@angular/router';
     <main class="admin-students">
       <header class="topbar">
         <div>
+          <p class="eyebrow">SKILLSPHERE NEXUS &bull; ADMINISTRATION</p>
           <h1>Student accounts</h1>
           <p>Create separate student profiles and issue their initial sign-in credentials.</p>
         </div>
@@ -84,26 +85,77 @@ import { Router } from '@angular/router';
     </main>
   `,
   styles: [`
-    :host { display: block; min-height: 100vh; padding: 28px; background: #f5f7fb; color: #17243a; font-family: "Segoe UI", Arial, sans-serif; }
+    :host {
+      display: block;
+      min-height: 100vh;
+      padding: 20px 24px 40px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: var(--font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    }
     .admin-students { max-width: 1200px; margin: 0 auto; }
-    .topbar, .panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-    .panel { margin: 20px 0; padding: 24px; background: #fff; border: 1px solid #e1e7f0; border-radius: 12px; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
-    label { display: flex; flex-direction: column; gap: 7px; font-size: 14px; }
-    input { min-height: 42px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 7px; font: inherit; }
-    .primary-btn, .secondary-btn { min-height: 40px; padding: 9px 14px; border: 0; border-radius: 7px; font: inherit; font-weight: 600; cursor: pointer; }
-    .primary-btn { background: #285ca8; color: #fff; }
-    .secondary-btn { background: #e8eef8; color: #203e68; }
-    button:disabled { opacity: .55; cursor: not-allowed; }
-    .helper { color: #64748b; font-size: 13px; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+    .eyebrow {
+      margin: 0 0 2px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #2563eb;
+      text-transform: uppercase;
+    }
+    .topbar h1 { margin: 0 0 3px; font-size: 22px; font-weight: 700; color: #0f172a; }
+    .topbar p { margin: 0; font-size: 13px; color: #64748b; }
+    .panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 12px; }
+    .panel {
+      margin: 0 0 18px;
+      padding: 20px 22px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+    .panel h2 { margin-top: 0; margin-bottom: 6px; font-size: 17px; font-weight: 700; color: #0f172a; }
+    .panel p { color: #64748b; font-size: 13px; margin: 4px 0 14px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 14px 18px; margin-bottom: 16px; }
+    label { display: flex; flex-direction: column; gap: 5px; min-width: 0; font-size: 12.5px; font-weight: 600; color: #334155; }
+    .primary-btn, .secondary-btn {
+      height: 36px;
+      min-height: 36px;
+      padding: 0 15px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .primary-btn { background: #2563eb; color: #ffffff; }
+    .primary-btn:hover:not(:disabled) { background: #1d4ed8; }
+    .secondary-btn { background: #ffffff; color: #334155; border-color: #cbd5e1; }
+    .secondary-btn:hover:not(:disabled) { background: #f1f5f9; }
+    button:disabled { opacity: 0.52; cursor: not-allowed; }
+    .helper { color: #64748b; font-size: 12.5px; margin: 0 0 14px; }
+    .table-wrap { overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 8px; }
     table { width: 100%; border-collapse: collapse; text-align: left; }
-    th, td { padding: 12px; border-bottom: 1px solid #e5eaf2; }
-    th { background: #f2f5fa; color: #42536b; font-size: 12px; }
-    .table-wrap { overflow-x: auto; }
-    .error-message, .success-message { padding: 12px; border-radius: 7px; }
-    .error-message { background: #fff0f0; color: #a61b1b; }
-    .success-message { background: #e3f7ed; color: #11643f; }
-    @media (max-width: 650px) { :host { padding: 16px; } .topbar, .panel-heading { align-items: flex-start; flex-direction: column; } .form-grid { grid-template-columns: 1fr; } .panel { padding: 16px; } }
+    th, td { padding: 10px 14px; border-bottom: 1px solid #f1f5f9; font-size: 13.5px; }
+    th { background: #f8fafc; color: #475569; font-size: 11px; font-weight: 700; text-transform: uppercase; border-bottom: 1px solid #e2e8f0; }
+    tbody tr:hover td { background: #f8fafc; }
+    .error-message, .success-message { padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; margin: 0 0 16px; }
+    .error-message { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .success-message { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+    @media (max-width: 650px) { :host { padding: 14px; } .topbar, .panel-heading { align-items: flex-start; flex-direction: column; } .form-grid { grid-template-columns: 1fr; } .panel { padding: 16px; } }
   `]
 })
 export class AdminStudentsComponent implements OnInit {

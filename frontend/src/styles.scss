@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SkillSphere Nexus - Global Styles & Design System Standards
+   SkillSphere Nexus - Simple & Clear Global Design System
    ========================================================================== */
 
 *,
@@ -14,14 +14,12 @@
   --color-primary-hover: #1d4ed8;
   --color-primary-light: #eff6ff;
   --color-text-main: #0f172a;
+  --color-text-secondary: #334155;
   --color-text-muted: #64748b;
-  --color-border: #cbd5e1;
-  --color-border-focus: #3b82f6;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
   --color-bg-page: #f8fafc;
   --color-bg-card: #ffffff;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
 }
 
 html, body {
@@ -38,18 +36,15 @@ html, body {
 }
 
 /* --------------------------------------------------------------------------
-   Compact, Modern Form Controls Standard (Input, Select, Textarea)
+   Clean Uniform Form Controls (Input, Select, Textarea)
    -------------------------------------------------------------------------- */
-input[type="text"]:not(.table-search-input),
-input[type="email"]:not(.table-search-input),
-input[type="password"]:not(.table-search-input),
-input[type="number"]:not(.table-search-input),
-input[type="date"]:not(.table-search-input),
-input[type="url"]:not(.table-search-input),
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="hidden"]):not(.table-search-input):not(.test-option-radio):not(.proof-file-input),
 select {
-  height: 36px !important;
-  min-height: 36px !important;
-  max-height: 36px !important;
+  width: 100%;
+  min-width: 0;
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
   padding: 6px 11px !important;
   font-family: inherit !important;
   font-size: 13.5px !important;
@@ -59,7 +54,19 @@ select {
   background-color: #ffffff !important;
   color: #0f172a !important;
   box-sizing: border-box !important;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="hidden"]):not(.table-search-input):not(.test-option-radio):not(.proof-file-input):hover:not(:disabled),
+select:hover:not(:disabled) {
+  border-color: #94a3b8 !important;
+}
+
+input:disabled,
+select:disabled {
+  background-color: #f8fafc !important;
+  color: #64748b !important;
+  cursor: not-allowed;
 }
 
 input:focus,
@@ -86,7 +93,50 @@ textarea {
 }
 
 /* --------------------------------------------------------------------------
-   Search Bar Component Styles (Aligned & Non-overlapping)
+   Simple Status Pills
+   -------------------------------------------------------------------------- */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.status-pill.success,
+.status-pill.verified {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-pill.warning,
+.status-pill.pending {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.status-pill.danger,
+.status-pill.error,
+.status-pill.rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-pill.neutral {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.status-pill.info {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+/* --------------------------------------------------------------------------
+   Search Bar Component Styles
    -------------------------------------------------------------------------- */
 .table-search-bar {
   display: flex;
@@ -106,22 +156,27 @@ textarea {
   height: 16px;
   color: #64748b;
   pointer-events: none;
-  font-size: 13.5px;
-  line-height: 1;
   z-index: 4;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+.search-svg {
+  width: 15px;
+  height: 15px;
+  stroke: #64748b;
+  display: block;
+}
+
 .table-search-input,
 input.table-search-input,
 input[type="search"].table-search-input {
   width: 100% !important;
-  height: 36px !important;
-  min-height: 36px !important;
-  max-height: 36px !important;
-  padding-left: 38px !important; /* CRITICAL: ensures left clearance for the icon */
+  height: 38px !important;
+  min-height: 38px !important;
+  max-height: 38px !important;
+  padding-left: 38px !important;
   padding-right: 32px !important;
   padding-top: 6px !important;
   padding-bottom: 6px !important;
@@ -163,10 +218,10 @@ input[type="search"].table-search-input {
   padding: 3px 6px;
   color: #94a3b8;
   cursor: pointer;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1;
   border-radius: 4px;
-  z-index: 3;
+  z-index: 4;
 }
 
 .search-clear-btn:hover {
@@ -179,5 +234,4 @@ input[type="search"].table-search-input {
   padding: 28px 16px !important;
   color: #64748b !important;
   font-size: 13.5px !important;
-  font-style: italic;
 }

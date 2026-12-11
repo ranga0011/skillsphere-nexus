@@ -16,18 +16,71 @@ import { LearningService, LearnerAssessment, LearnerAttemptResult, LearningResou
   standalone: true,
   imports: [CommonModule, FormsModule],
   template: `
-    <main class="student-shell">
-      <header class="student-header">
-        <div>
-          <p class="eyebrow">SKILLSPHERE NEXUS - STUDENT</p>
-          <h1>Your learning workspace</h1>
-          <p>Track verified skills, assessments, competency gaps, and certificates.</p>
+    <div class="student-page-wrap">
+      <nav class="student-topbar" aria-label="Student workspace navigation">
+        <div class="topbar-brand">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-title">SkillSphere <strong>Nexus</strong></span>
+            <span class="portal-badge">STUDENT PORTAL</span>
+          </div>
         </div>
-        <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <div class="topbar-actions">
+          <span class="learner-chip" *ngIf="profile">
+            <span class="learner-avatar">{{ profile.name.charAt(0) | uppercase }}</span>
+            <span>{{ profile.name }}</span>
+          </span>
           <button *ngIf="authService.isHrAdmin" class="secondary-btn" type="button" (click)="backToHr()">Back to HR Workspace</button>
           <button class="secondary-btn" type="button" (click)="refresh()">Refresh</button>
+          <button class="secondary-btn signout-pill-btn" type="button" (click)="logout()">Sign out</button>
         </div>
-      </header>
+      </nav>
+
+      <main class="student-shell">
+        <header class="student-header">
+          <div>
+            <p class="eyebrow">PERSONALIZED LEARNING WORKSPACE</p>
+            <h1>Welcome back{{ profile ? ', ' + profile.name : '' }}</h1>
+            <p>Track verified skills, take course assessments, receive Gmail scorecards, and download certificates.</p>
+          </div>
+        </header>
+
+        <section class="student-kpi-grid" aria-label="Learning overview">
+          <article class="student-kpi-card">
+            <div class="kpi-dot blue"></div>
+            <div>
+              <strong>{{ assignments.length }}</strong>
+              <span>Skills Tracked</span>
+            </div>
+          </article>
+          <article class="student-kpi-card">
+            <div class="kpi-dot indigo"></div>
+            <div>
+              <strong>{{ availableAssessments.length }}</strong>
+              <span>Available Assessments</span>
+            </div>
+          </article>
+          <article class="student-kpi-card">
+            <div class="kpi-dot amber"></div>
+            <div>
+              <strong>{{ attemptHistory.length }}</strong>
+              <span>Attempts Submitted</span>
+            </div>
+          </article>
+          <article class="student-kpi-card">
+            <div class="kpi-dot emerald"></div>
+            <div>
+              <strong>{{ certificates.length }}</strong>
+              <span>Issued Certificates</span>
+            </div>
+          </article>
+        </section>
 
       <div *ngIf="authService.isHrAdmin" class="hr-preview-banner">
         <strong>HR Administrator Preview Mode:</strong> You are previewing the Student Portal. Assignments and tests visible here are exactly what students see.
@@ -464,6 +517,7 @@ import { LearningService, LearnerAssessment, LearnerAttemptResult, LearningResou
 
       <footer><button class="secondary-btn" type="button" (click)="logout()">Sign out</button></footer>
     </main>
+    </div>
   `,
   styleUrl: './student-dashboard.scss'
 })
