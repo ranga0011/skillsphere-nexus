@@ -2,6 +2,9 @@
 
 **Employee and Student Skill Management System using Angular, Spring Boot, and PostgreSQL**
 
+> **Team 3 Project Presentation (10 Slides):**
+> [View Slides Directly in GitHub (`PRESENTATION.md`)](./PRESENTATION.md) | [View PDF in GitHub (`SkillSphere_Nexus_Team3_Presentation.pdf`)](./SkillSphere_Nexus_Team3_Presentation.pdf) | [Download PPTX (`SkillSphere_Nexus_Team3_Presentation.pptx`)](./SkillSphere_Nexus_Team3_Presentation.pptx)
+
 SkillSphere Nexus is an enterprise web application designed to manage employee and student profiles, skill mappings, proficiency levels, assessments, automatic achievement certificates, learning resources, and competency frameworks in one unified platform. Existing employee, skill-catalog, assessment, framework, and external-certification workflows are seamlessly integrated with student self-service and MCQ assessment capabilities.
 
 ---
