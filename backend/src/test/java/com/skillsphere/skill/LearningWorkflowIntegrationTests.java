@@ -21,6 +21,7 @@ import org.springframework.security.oauth2.jwt.JwsHeader;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -48,7 +49,11 @@ import com.skillsphere.skill.service.LearningModels.AssessmentRequest;
 import com.skillsphere.skill.service.LearningModels.QuestionRequest;
 import com.skillsphere.skill.entity.AssessmentDifficulty;
 
-@SpringBootTest
+@SpringBootTest(properties = {
+        "spring.flyway.enabled=false",
+        "spring.jpa.database-platform=org.hibernate.dialect.H2Dialect"
+})
+@ActiveProfiles("test")
 @AutoConfigureMockMvc
 @Transactional
 class LearningWorkflowIntegrationTests extends IsolatedIntegrationTest {
