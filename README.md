@@ -240,3 +240,10 @@ npm run build
 
 - [Infosistraining](https://github.com/viggu-debuggu/Infosistraining)
 - [SkillSphere Nexus](https://github.com/ranga0011/skillsphere-nexus)
+
+---
+
+## License
+
+This project is licensed under the [MIT License](./LICENSE).
+
